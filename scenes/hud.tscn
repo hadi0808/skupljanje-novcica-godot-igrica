@@ -1,0 +1,47 @@
+[gd_scene load_steps=3 format=3]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/srce.png" id="2"]
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1")
+[node name="Okvir" type="MarginContainer" parent="."]
+anchor_right = 1.0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 42.0
+grow_horizontal = 2
+mouse_filter = 2
+[node name="Redak" type="HBoxContainer" parent="Okvir"]
+layout_mode = 2
+mouse_filter = 2
+[node name="Bodovi" type="Label" parent="Okvir/Redak"]
+layout_mode = 2
+text = "Bodovi: 0"
+[node name="Razmak" type="Control" parent="Okvir/Redak"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+[node name="Zivoti" type="HBoxContainer" parent="Okvir/Redak"]
+layout_mode = 2
+mouse_filter = 2
+[node name="Srce1" type="TextureRect" parent="Okvir/Redak/Zivoti"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+[node name="Srce2" type="TextureRect" parent="Okvir/Redak/Zivoti"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+[node name="Srce3" type="TextureRect" parent="Okvir/Redak/Zivoti"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5

@@ -1,0 +1,137 @@
+[gd_scene load_steps=14 format=3]
+[ext_resource type="Script" path="res://scripts/razina.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/igrac.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/novcic.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/izbornik_pauze.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/ekran_kraja.tscn" id="6"]
+[ext_resource type="AudioStream" path="res://assets/novcic.wav" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/opasnost.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/cilj.tscn" id="9"]
+[ext_resource type="AudioStream" path="res://assets/gubitak.wav" id="10"]
+
+[sub_resource type="RectangleShape2D" id="Pod"]
+size = Vector2(1440, 50)
+
+[sub_resource type="RectangleShape2D" id="Platforma"]
+size = Vector2(140, 18)
+
+[sub_resource type="RectangleShape2D" id="Zid"]
+size = Vector2(20, 450)
+
+[node name="Razina" type="Node2D"]
+script = ExtResource("1")
+[node name="Pod" type="StaticBody2D" parent="."]
+position = Vector2(720, 425)
+[node name="Oblik" type="CollisionShape2D" parent="Pod"]
+shape = SubResource("Pod")
+[node name="Slika" type="Polygon2D" parent="Pod"]
+polygon = PackedVector2Array(-720, -25, 720, -25, 720, 25, -720, 25)
+color = Color(0.22, 0.44, 0.39, 1)
+
+[node name="Platforma1" type="StaticBody2D" parent="."]
+position = Vector2(200, 330)
+[node name="Oblik" type="CollisionShape2D" parent="Platforma1"]
+shape = SubResource("Platforma")
+[node name="Slika" type="Polygon2D" parent="Platforma1"]
+polygon = PackedVector2Array(-70, -9, 70, -9, 70, 9, -70, 9)
+color = Color(0.28, 0.55, 0.47, 1)
+
+[node name="Platforma2" type="StaticBody2D" parent="."]
+position = Vector2(365, 260)
+[node name="Oblik" type="CollisionShape2D" parent="Platforma2"]
+shape = SubResource("Platforma")
+[node name="Slika" type="Polygon2D" parent="Platforma2"]
+polygon = PackedVector2Array(-70, -9, 70, -9, 70, 9, -70, 9)
+color = Color(0.28, 0.55, 0.47, 1)
+
+[node name="Platforma3" type="StaticBody2D" parent="."]
+position = Vector2(535, 330)
+[node name="Oblik" type="CollisionShape2D" parent="Platforma3"]
+shape = SubResource("Platforma")
+[node name="Slika" type="Polygon2D" parent="Platforma3"]
+polygon = PackedVector2Array(-70, -9, 70, -9, 70, 9, -70, 9)
+color = Color(0.28, 0.55, 0.47, 1)
+
+[node name="Platforma4" type="StaticBody2D" parent="."]
+position = Vector2(810, 330)
+[node name="Oblik" type="CollisionShape2D" parent="Platforma4"]
+shape = SubResource("Platforma")
+[node name="Slika" type="Polygon2D" parent="Platforma4"]
+polygon = PackedVector2Array(-70, -9, 70, -9, 70, 9, -70, 9)
+color = Color(0.28, 0.55, 0.47, 1)
+
+[node name="Platforma5" type="StaticBody2D" parent="."]
+position = Vector2(965, 260)
+[node name="Oblik" type="CollisionShape2D" parent="Platforma5"]
+shape = SubResource("Platforma")
+[node name="Slika" type="Polygon2D" parent="Platforma5"]
+polygon = PackedVector2Array(-70, -9, 70, -9, 70, 9, -70, 9)
+color = Color(0.28, 0.55, 0.47, 1)
+
+[node name="Platforma6" type="StaticBody2D" parent="."]
+position = Vector2(1160, 330)
+[node name="Oblik" type="CollisionShape2D" parent="Platforma6"]
+shape = SubResource("Platforma")
+[node name="Slika" type="Polygon2D" parent="Platforma6"]
+polygon = PackedVector2Array(-70, -9, 70, -9, 70, 9, -70, 9)
+color = Color(0.28, 0.55, 0.47, 1)
+
+[node name="LijeviZid" type="StaticBody2D" parent="."]
+position = Vector2(-10, 225)
+[node name="Oblik" type="CollisionShape2D" parent="LijeviZid"]
+shape = SubResource("Zid")
+
+[node name="DesniZid" type="StaticBody2D" parent="."]
+position = Vector2(1450, 225)
+[node name="Oblik" type="CollisionShape2D" parent="DesniZid"]
+shape = SubResource("Zid")
+
+[node name="Igrac" parent="." instance=ExtResource("2")]
+position = Vector2(55, 385)
+
+[node name="Novcic1" parent="." instance=ExtResource("3")]
+position = Vector2(105, 383)
+
+[node name="Novcic2" parent="." instance=ExtResource("3")]
+position = Vector2(200, 303)
+
+[node name="Novcic3" parent="." instance=ExtResource("3")]
+position = Vector2(365, 233)
+vrijednost = 5
+
+[node name="Novcic4" parent="." instance=ExtResource("3")]
+position = Vector2(535, 303)
+
+[node name="Novcic5" parent="." instance=ExtResource("3")]
+position = Vector2(810, 303)
+
+[node name="Novcic6" parent="." instance=ExtResource("3")]
+position = Vector2(1160, 303)
+
+[node name="Opasnost1" parent="." instance=ExtResource("8")]
+position = Vector2(665, 389)
+
+[node name="Opasnost2" parent="." instance=ExtResource("8")]
+position = Vector2(1050, 389)
+
+[node name="Cilj" parent="." instance=ExtResource("9")]
+position = Vector2(1350, 368)
+
+[node name="HUD" parent="." instance=ExtResource("4")]
+
+[node name="Pauza" parent="." instance=ExtResource("5")]
+
+[node name="EkranKraja" parent="." instance=ExtResource("6")]
+
+[node name="ZvukNovcica" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+stream = ExtResource("7")
+volume_db = -6.0
+max_polyphony = 4
+
+[node name="ZvukGubitka" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+stream = ExtResource("10")
+volume_db = -6.0
+max_polyphony = 4

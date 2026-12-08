@@ -1,0 +1,53 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/glavni_izbornik.gd" id="1"]
+[node name="GlavniIzbornik" type="Control"]
+layout_mode = 3
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+[node name="Pozadina" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09, 0.15, 0.23, 1)
+mouse_filter = 2
+
+[node name="Centar" type="CenterContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Gumbi" type="VBoxContainer" parent="Centar"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Naslov" type="Label" parent="Centar/Gumbi"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Lovac na novčiće"
+horizontal_alignment = 1
+
+[node name="Upute" type="Label" parent="Centar/Gumbi"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Strelice: kretanje | Razmaknica: skok | Esc: pauza"
+horizontal_alignment = 1
+
+[node name="Cilj" type="Label" parent="Centar/Gumbi"]
+layout_mode = 2
+text = "Skupljaj novčiće, preskoči šiljke i dođi do zastavice."
+horizontal_alignment = 1
+
+[node name="Igraj" type="Button" parent="Centar/Gumbi"]
+custom_minimum_size = Vector2(210, 42)
+layout_mode = 2
+text = "Igraj"
+
+[node name="Izlaz" type="Button" parent="Centar/Gumbi"]
+custom_minimum_size = Vector2(210, 42)
+layout_mode = 2
+text = "Izlaz"
